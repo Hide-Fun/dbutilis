@@ -54,13 +54,14 @@ db_classify_accession <- function(.acc) {
   traditional <- grepl("^(?:[A-Z][0-9]{5,8}|[A-Z]{2}[0-9]{6,10})$", accession)
   traditional_idx <- which(traditional & format_class == "unknown")
   if (length(traditional_idx)) {
+    prefix_table <- dbutilis_accession_prefix_table()
     traditional_type <- rep(NA_character_, length(traditional_idx))
     traditional_db <- rep(NA_character_, length(traditional_idx))
-    for (i in seq_len(nrow(acc_table))) {
-      hit <- grepl(paste0("^(?:", acc_table$Prefix[[i]], ")$"), accession[traditional_idx])
+    for (i in seq_len(nrow(prefix_table))) {
+      hit <- grepl(paste0("^(?:", prefix_table$Prefix[[i]], ")$"), accession[traditional_idx])
       assign <- hit & is.na(traditional_type)
-      traditional_type[assign] <- acc_table$Type[[i]]
-      traditional_db[assign] <- acc_table$Database[[i]]
+      traditional_type[assign] <- prefix_table$Type[[i]]
+      traditional_db[assign] <- prefix_table$Database[[i]]
     }
 
     direct <- !is.na(traditional_type) & traditional_type == "Direct submissions"
@@ -109,3 +110,18 @@ db_classify_accession <- function(.acc) {
   )
 }
 
+
+dbutilis_accession_prefix_table <- local({
+  cache <- NULL
+  function() {
+    if (is.null(cache)) {
+      data_environment <- new.env(parent = emptyenv())
+      suppressWarnings(utils::data("acc_table", package = "dbutilis", envir = data_environment))
+      if (!exists("acc_table", envir = data_environment, inherits = FALSE)) {
+        stop("Bundled accession prefix table `acc_table` is unavailable.", call. = FALSE)
+      }
+      cache <<- get("acc_table", envir = data_environment, inherits = FALSE)
+    }
+    cache
+  }
+})

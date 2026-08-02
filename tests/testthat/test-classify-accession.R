@@ -22,3 +22,10 @@ test_that("patterns do not match inside unrelated strings", {
   x <- db_classify_accession(c("prefixNM_000001suffix", "AB074653extra"))
   expect_equal(x$format_class, c("unknown", "unknown"))
 })
+
+test_that("classifier explicitly loads the bundled prefix table", {
+  expect_silent(prefixes <- dbutilis:::dbutilis_accession_prefix_table())
+  expect_s3_class(prefixes, "data.frame")
+  expect_true(all(c("Prefix", "Type", "Database") %in% names(prefixes)))
+  expect_gt(nrow(prefixes), 0L)
+})
