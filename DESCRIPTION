@@ -15,14 +15,11 @@ Imports:
     curl,
     dplyr,
     fs,
-    furrr,
-    future,
     glue,
     here,
     httr,
     magrittr,
-    progressr,
-    purrr (>= 1.0.0),
+    purrr (>= 1.1.0),
     R.utils,
     readr,
     rlang,
@@ -31,8 +28,10 @@ Imports:
     tidyr,
     xml2
 Depends: 
-    R (>= 2.10)
+    R (>= 4.1)
 Suggests:
+    carrier (>= 0.3.0),
+    mirai (>= 2.5.1),
     testthat (>= 3.0.0)
 Config/testthat/edition: 3
 Config/roxygen2/version: 8.0.0

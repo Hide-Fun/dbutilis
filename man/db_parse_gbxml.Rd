@@ -2,17 +2,35 @@
 % Please edit documentation in R/db_parse_xml.R
 \name{db_parse_gbxml}
 \alias{db_parse_gbxml}
-\title{Parse genbank xml files.}
+\title{Parse GenBank XML files}
 \usage{
-db_parse_gbxml(.target_dir, .gbseq, .workers)
+db_parse_gbxml(
+  .target_dir,
+  .gbseq = c("all", "non_seq", "manual"),
+  .workers = NULL,
+  .parallel = FALSE,
+  .progress = "GenBank XML"
+)
 }
 \arguments{
-\item{.target_dir}{target directory that contains xml fiels.}
+\item{.target_dir}{Directory containing GenBank XML files.}
 
-\item{.gbseq}{parse option.}
+\item{.gbseq}{Parse option: `"all"`, `"non_seq"`, or `"manual"`.}
 
-\item{.workers}{see `?multisession`.}
+\item{.workers}{Deprecated compatibility argument. It no longer starts
+workers. A value greater than one only enables `.parallel`; callers must
+configure mirai daemons themselves.}
+
+\item{.parallel}{Use [purrr::in_parallel()] for file-level parsing. Without
+active mirai daemons purrr falls back to sequential execution.}
+
+\item{.progress}{Passed unchanged to [purrr::map()].}
+}
+\value{
+A list containing one parsed table per XML file.
 }
 \description{
-Parse genbank xml files.
+File-level progress and scheduling are delegated to purrr. For parallel
+parsing, the caller starts [mirai::daemons()] and sets `.parallel = TRUE`.
+The package deliberately does not create or reset daemons.
 }

@@ -5,8 +5,16 @@
 #' @param .n_max maximum number of chunks.
 #' @param .sleep sleep time.
 #' @param .try_max number of trials.
+#' @param .progress Passed unchanged to [purrr::map2_chr()]. Downloads remain
+#'   sequential so NCBI rate limiting is controlled by `.sleep`.
 #' @export
-db_get_fasta <- function(.acc, .dest_dir, .n_max, .sleep, .try_max = NULL) {
+db_get_fasta <- function(
+    .acc,
+    .dest_dir,
+    .n_max,
+    .sleep,
+    .try_max = NULL,
+    .progress = "NCBI FASTA") {
   acc <- .acc
   # if dose not exist, create save directory.
   if(fs::dir_exists(here::here(.dest_dir)) == FALSE) {
@@ -21,7 +29,12 @@ db_get_fasta <- function(.acc, .dest_dir, .n_max, .sleep, .try_max = NULL) {
   use_urls <- unlist(purrr::map(base_url, ~glue::glue(.x, .ids = .ids)))
   path_list <- unlist(purrr::map(1:length(use_urls), ~paste0(.dest_dir, "/", .x, ".fasta")))
   # download.
-  res <- promap2_chr(use_urls, path_list, ~curl_download2(.x, .y, .sleep = .sleep))
+  res <- purrr::map2_chr(
+    use_urls,
+    path_list,
+    function(url, path) curl_download2(url, path, .sleep = .sleep),
+    .progress = .progress
+  )
   # trials.
   if(!is.null(.try_max)) {
     # make empty list.
@@ -32,7 +45,12 @@ db_get_fasta <- function(.acc, .dest_dir, .n_max, .sleep, .try_max = NULL) {
         # update queries.
         use_urls <- use_urls[which(res_list[[i]] == "fault")]
         path_list <- path_list[which(res_list[[i]] == "fault")]
-        res_list[[i + 1]] <- promap2_chr(use_urls, path_list, ~curl_download2(.x, .y, .sleep = .sleep))
+        res_list[[i + 1]] <- purrr::map2_chr(
+          use_urls,
+          path_list,
+          function(url, path) curl_download2(url, path, .sleep = .sleep),
+          .progress = .progress
+        )
         res <- res_list[[i + 1]]
       } else {
         res <- res_list[[i]]

@@ -57,7 +57,10 @@ db_set_taxdmp <- function(.db_dir = "db",
 read_taxdmp2 <- function(.path, .type) {
   # load data,
   data <- readr::read_delim(.path, delim = "\t|\t", col_names = F) %>%
-    dplyr::mutate(dplyr::across(dplyr::where(is.character), stringr::str_remove, "\\\t\\|"))
+    dplyr::mutate(dplyr::across(
+      dplyr::where(is.character),
+      \(x) stringr::str_remove(x, "\\\t\\|")
+    ))
   if(.type == "names") {
     # set column names.
     col_name_list <- c("tax_id", "name_txt", "unique_name", "name_class")
@@ -76,7 +79,7 @@ read_taxdmp2 <- function(.path, .type) {
     ) %>% rev()
     d <- data %>%
       dplyr::rename_with(.fn = stringr::str_replace_all, .cols = dplyr::everything(), col_name_pat) %>%
-      dplyr::mutate(inherited_HGC_flag = as.numeric(rlang::.data$inherited_HGC_flag))
+      dplyr::mutate(inherited_HGC_flag = as.numeric(.data$inherited_HGC_flag))
   } else if(.type == "rankedlineage") {
     # set column names.
     col_name_list <- c("tax_id", "tax_name", "species", "genus", "family", "order", "class", "phylum", "kingdom", "superkingdom")

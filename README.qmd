@@ -38,6 +38,10 @@ with Arrow and retain accession versions, taxids, and source provenance.
 traditional INSDC accession is deliberately marked `needs_metadata`, because
 its identifier alone cannot distinguish genomic DNA from mRNA reliably.
 
+Progress-aware mapping delegates to purrr's `.progress` API. Parallel mapping
+uses `purrr::in_parallel()` with mirai daemons configured by the calling
+workflow; dbutilis never starts or resets daemons internally.
+
 ## Example
 
 ```{r, eval=FALSE}
@@ -92,12 +96,15 @@ db_get_meta(
   .try_max = 3
 )
 
-# parse XML to CSV.
+# Parse XML to CSV. The calling workflow owns daemon lifecycle.
+mirai::daemons(10)
 parsed <- db_parse_gbxml(
   .target_dir = "metadata",
   .gbseq = "all",
-  .workers = 10
+  .parallel = TRUE,
+  .progress = "GenBank XML"
 )
+mirai::daemons(0)
 
 parsed <- dplyr::bind_rows(parsed)
 write_parquet(parsed, "formatted/parsed.parquet")

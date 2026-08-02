@@ -15,16 +15,21 @@ test_that("legacy accession helpers use the bundled prefix table", {
   expect_equal(counts$len[counts$type == "others"], 1)
 })
 
-test_that("progress mapping helpers support the purrr 1.0 public API", {
-  expect_true(utils::packageVersion("purrr") >= "1.0.0")
+test_that("progress mapping helpers delegate to purrr's official API", {
+  expect_true(utils::packageVersion("purrr") >= "1.1.0")
   expect_equal(
-    promap(stats::setNames(1:3, c("a", "b", "c")), `+`, 2),
+    promap(
+      stats::setNames(1:3, c("a", "b", "c")),
+      `+`,
+      2,
+      .progress = FALSE
+    ),
     list(a = 3, b = 4, c = 5)
   )
   expect_identical(
     promap2_chr(1:2, c("a", "b"), function(x, y, prefix) {
       paste0(prefix, x, y)
-    }, prefix = "id-"),
+    }, prefix = "id-", .progress = FALSE),
     c("id-1a", "id-2b")
   )
 
@@ -34,4 +39,29 @@ test_that("progress mapping helpers support the purrr 1.0 public API", {
   )
   expect_false(any(grepl("purrr:::", implementation, fixed = TRUE)))
   expect_false(any(grepl(".Call", implementation, fixed = TRUE)))
+  expect_false(any(grepl("progressr", implementation, fixed = TRUE)))
+})
+
+test_that("progress wrappers preserve purrr in_parallel functions", {
+  skip_if_not_installed("carrier", minimum_version = "0.3.0")
+  skip_if_not_installed("mirai", minimum_version = "2.5.1")
+
+  mapper <- purrr::in_parallel(\(x) x * 2)
+  expect_equal(
+    promap(1:3, mapper, .progress = FALSE),
+    list(2, 4, 6)
+  )
+
+  mapper2 <- purrr::in_parallel(\(x, y) paste0(x, y))
+  expect_identical(
+    promap2_chr(1:2, c("a", "b"), mapper2, .progress = FALSE),
+    c("1a", "2b")
+  )
+})
+
+test_that("XML parsing never manages mirai daemons inside the package", {
+  calls <- all.names(body(db_parse_gbxml), functions = TRUE)
+  expect_true("in_parallel" %in% calls)
+  expect_false("daemons" %in% calls)
+  expect_false("plan" %in% calls)
 })

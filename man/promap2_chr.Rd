@@ -2,23 +2,29 @@
 % Please edit documentation in R/promap2_chr.R
 \name{promap2_chr}
 \alias{promap2_chr}
-\title{Map two inputs to character values with a progress bar}
+\title{Map two inputs using purrr's progress and parallel APIs}
 \usage{
-promap2_chr(.x, .y, .f, ...)
+promap2_chr(.x, .y, .f, ..., .progress = TRUE)
 }
 \arguments{
 \item{.x}{First vector or list.}
 
 \item{.y}{Second vector or list.}
 
-\item{.f}{A function or formula accepted by [purrr::as_mapper()].}
+\item{.f}{A function accepted by [purrr::map2_chr()], including a fresh
+function wrapped by [purrr::in_parallel()].}
 
 \item{...}{Additional arguments passed to `.f`.}
+
+\item{.progress}{Passed unchanged to [purrr::map2_chr()]. Use `TRUE`, a
+short name, or a purrr progress-bar configuration list.}
 }
 \value{
 A character vector with one result per paired element.
 }
 \description{
-Uses the public purrr API so the implementation remains compatible across
-purrr releases.
+A compatibility wrapper around [purrr::map2_chr()]. Progress is delegated
+to purrr's `.progress` argument. To opt into mirai-backed parallel
+execution, pass a fresh function wrapped by [purrr::in_parallel()] as `.f`
+and let the caller configure [mirai::daemons()].
 }

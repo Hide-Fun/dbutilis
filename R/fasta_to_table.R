@@ -9,17 +9,17 @@ fasta_to_table = function(.fasta, .col_name = "X1") {
   # rowname to column.
   df <- .fasta %>%
     tibble::rownames_to_column("rowname") %>%
-    dplyr::mutate(rowname = readr::parse_integer(rlang::.data$rowname))
+    dplyr::mutate(rowname = readr::parse_integer(.data$rowname))
   # select otu rows and sequence rows.
   otu <-  df %>%
-    dplyr::filter(rlang::.data$rowname %% 2 != 0 ) %>%
+    dplyr::filter(.data$rowname %% 2 != 0 ) %>%
     dplyr::rename(otu = !!col_name) %>%
-    dplyr::mutate(otu = stringr::str_remove(rlang::.data$otu, ">")) %>%
-    dplyr::select(rlang::.data$otu)
+    dplyr::mutate(otu = stringr::str_remove(.data$otu, ">")) %>%
+    dplyr::select(dplyr::all_of("otu"))
   sequence <- df %>%
-    dplyr::filter(rlang::.data$rowname %% 2 == 0) %>%
+    dplyr::filter(.data$rowname %% 2 == 0) %>%
     dplyr::rename(sequence = !!col_name) %>%
-    dplyr::select(rlang::.data$sequence)
+    dplyr::select(dplyr::all_of("sequence"))
   # bind cols of otu and sequence.
   rlt <- dplyr::bind_cols(otu, sequence)
   return(rlt)
