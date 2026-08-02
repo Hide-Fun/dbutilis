@@ -1,5 +1,5 @@
-dbutilis: create database from GenBank
-================
+# dbutilis: create database from GenBank
+
 
 ## Create database from GenBank
 
@@ -27,6 +27,24 @@ name -\> taxid -\> accession id). This function internally use
 `db_extract_ITS()`: extract ITS sequences by ITSx.
 
 `db_construct_blastdb()`: construct BLASTDB.
+
+`db_resolve_taxonomy_predicate()`: resolve a pinned taxonomy predicate
+or target taxid to an auditable taxid manifest.
+
+`db_convert_taxid2acc_table()`: filter large accession2taxid Parquet
+datasets with Arrow and retain accession versions, taxids, and source
+provenance.
+
+`db_classify_accession()`: classify accession syntax before retrieval. A
+traditional INSDC accession is deliberately marked `needs_metadata`,
+because its identifier alone cannot distinguish genomic DNA from mRNA
+reliably. `db_classify_acc()` and `db_select_acc()` are soft-deprecated
+compatibility wrappers; new code should aggregate or filter the
+canonical row-level result.
+
+Progress-aware mapping delegates to purrr’s `.progress` API. Parallel
+mapping uses `purrr::in_parallel()` with mirai daemons configured by the
+calling workflow; dbutilis never starts or resets daemons internally.
 
 ## Example
 
@@ -82,12 +100,15 @@ db_get_meta(
   .try_max = 3
 )
 
-# parse XML to CSV.
+# Parse XML to CSV. The calling workflow owns daemon lifecycle.
+mirai::daemons(10)
 parsed <- db_parse_gbxml(
   .target_dir = "metadata",
   .gbseq = "all",
-  .workers = 10
+  .parallel = TRUE,
+  .progress = "GenBank XML"
 )
+mirai::daemons(0)
 
 parsed <- dplyr::bind_rows(parsed)
 write_parquet(parsed, "formatted/parsed.parquet")

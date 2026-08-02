@@ -4,12 +4,12 @@
 \alias{fasta_to_table}
 \title{Convert fasta to table.}
 \usage{
-fasta_to_table(.fasta, .col_name = X1)
+fasta_to_table(.fasta, .col_name = "X1")
 }
 \arguments{
 \item{.fasta}{fasta format files.}
 
-\item{.col_name}{name of column.}
+\item{.col_name}{Name of the input column, as a string or bare name.}
 }
 \description{
 converting fasta format file to table that have two rows including  otu and sequence.

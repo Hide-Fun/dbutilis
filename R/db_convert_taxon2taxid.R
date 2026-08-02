@@ -17,12 +17,12 @@ db_convert_taxon2taxid <- function(.taxon,
   # get taxid(s).
   if(.lower_taxon == TRUE) {
     taxid_query <- rankedlineage %>%
-      dplyr::filter({{ .target_rank }} == .taxon & kingdom == .check_kingdom) %>%
-      dplyr::pull(tax_id)
+      dplyr::filter({{ .target_rank }} == .taxon & .data$kingdom == .check_kingdom) %>%
+      dplyr::pull("tax_id")
   } else {
     taxid_query <- rankedlineage %>%
-      dplyr::filter(tax_name == .taxon & kingdom == .check_kingdom) %>%
-      dplyr::pull(tax_id)
+      dplyr::filter(.data$tax_name == .taxon & .data$kingdom == .check_kingdom) %>%
+      dplyr::pull("tax_id")
   }
   return(taxid_query)
 }

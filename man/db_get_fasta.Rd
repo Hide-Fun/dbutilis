@@ -4,7 +4,14 @@
 \alias{db_get_fasta}
 \title{Get sequences as fasta format}
 \usage{
-db_get_fasta(.acc, .dest_dir, .n_max, .sleep, .try_max = NULL)
+db_get_fasta(
+  .acc,
+  .dest_dir,
+  .n_max,
+  .sleep,
+  .try_max = NULL,
+  .progress = "NCBI FASTA"
+)
 }
 \arguments{
 \item{.acc}{accession ids.}
@@ -16,6 +23,9 @@ db_get_fasta(.acc, .dest_dir, .n_max, .sleep, .try_max = NULL)
 \item{.sleep}{sleep time.}
 
 \item{.try_max}{number of trials.}
+
+\item{.progress}{Passed unchanged to \code{\link[purrr:map2_chr]{purrr::map2_chr()}}. Downloads remain
+sequential so NCBI rate limiting is controlled by \code{.sleep}.}
 }
 \description{
 Get sequences as fasta format

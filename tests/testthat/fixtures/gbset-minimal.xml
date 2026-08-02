@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GBSet>
+  <GBSeq>
+    <GBSeq_locus>AB000001</GBSeq_locus>
+    <GBSeq_length>8</GBSeq_length>
+    <GBSeq_strandedness>double</GBSeq_strandedness>
+    <GBSeq_moltype>genomic DNA</GBSeq_moltype>
+    <GBSeq_topology>linear</GBSeq_topology>
+    <GBSeq_division>PLN</GBSeq_division>
+    <GBSeq_update-date>01-JAN-2026</GBSeq_update-date>
+    <GBSeq_create-date>01-JAN-2026</GBSeq_create-date>
+    <GBSeq_definition>Test internal transcribed spacer</GBSeq_definition>
+    <GBSeq_primary-accession>AB000001</GBSeq_primary-accession>
+    <GBSeq_accession-version>AB000001.1</GBSeq_accession-version>
+    <GBSeq_other-seqids>
+      <GBSeqid>gb|AB000001.1|</GBSeqid>
+    </GBSeq_other-seqids>
+    <GBSeq_source>Test fungus</GBSeq_source>
+    <GBSeq_organism>Test fungus</GBSeq_organism>
+    <GBSeq_taxonomy>Eukaryota; Fungi</GBSeq_taxonomy>
+    <GBSeq_references>
+      <GBReference>
+        <GBReference_title>Direct Submission</GBReference_title>
+        <GBReference_journal>Submitted (01-JAN-2026)</GBReference_journal>
+      </GBReference>
+    </GBSeq_references>
+    <GBSeq_feature-table>
+      <GBFeature>
+        <GBFeature_quals>
+          <GBQualifier>
+            <GBQualifier_name>organism</GBQualifier_name>
+            <GBQualifier_value>Test fungus</GBQualifier_value>
+          </GBQualifier>
+        </GBFeature_quals>
+      </GBFeature>
+    </GBSeq_feature-table>
+    <GBSeq_sequence>acgtacgt</GBSeq_sequence>
+  </GBSeq>
+</GBSet>

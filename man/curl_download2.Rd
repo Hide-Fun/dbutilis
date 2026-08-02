@@ -7,7 +7,7 @@
 curl_download2(..., .sleep)
 }
 \arguments{
-\item{...}{path through `curl::curl_download()`}
+\item{...}{path through \code{curl::curl_download()}}
 
 \item{.sleep}{sleep time.}
 }

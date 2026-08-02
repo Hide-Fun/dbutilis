@@ -2,19 +2,29 @@
 % Please edit documentation in R/promap2_chr.R
 \name{promap2_chr}
 \alias{promap2_chr}
-\title{map2_chr() with progress bar.}
+\title{Map two inputs using purrr's progress and parallel APIs}
 \usage{
-promap2_chr(.x, .y, .f, ...)
+promap2_chr(.x, .y, .f, ..., .progress = TRUE)
 }
 \arguments{
-\item{.x}{variable 1.}
+\item{.x}{First vector or list.}
 
-\item{.y}{variable 2.}
+\item{.y}{Second vector or list.}
 
-\item{.f}{function.}
+\item{.f}{A function accepted by \code{\link[purrr:map2_chr]{purrr::map2_chr()}}, including a fresh
+function wrapped by \code{\link[purrr:in_parallel]{purrr::in_parallel()}}.}
 
-\item{...}{augments.}
+\item{...}{Additional arguments passed to \code{.f}.}
+
+\item{.progress}{Passed unchanged to \code{\link[purrr:map2_chr]{purrr::map2_chr()}}. Use \code{TRUE}, a
+short name, or a purrr progress-bar configuration list.}
+}
+\value{
+A character vector with one result per paired element.
 }
 \description{
-heavily inspired with https://github.com/tidyverse/purrr/issues/149#issuecomment-1167456412
+A compatibility wrapper around \code{\link[purrr:map2_chr]{purrr::map2_chr()}}. Progress is delegated
+to purrr's \code{.progress} argument. To opt into mirai-backed parallel
+execution, pass a fresh function wrapped by \code{\link[purrr:in_parallel]{purrr::in_parallel()}} as \code{.f}
+and let the caller configure \code{\link[mirai:daemons]{mirai::daemons()}}.
 }

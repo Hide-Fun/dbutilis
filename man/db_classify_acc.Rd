@@ -2,13 +2,22 @@
 % Please edit documentation in R/db_classify_acc.R
 \name{db_classify_acc}
 \alias{db_classify_acc}
-\title{Classify accession ids.}
+\title{Count accession identifiers by legacy INSDC type}
 \usage{
 db_classify_acc(.acc)
 }
 \arguments{
-\item{.acc}{accession ids.}
+\item{.acc}{Character vector of accession identifiers.}
+}
+\value{
+A tibble giving the number of accessions in each legacy INSDC type,
+plus an \code{others} row for identifiers not matched by the prefix table.
 }
 \description{
-Classify accession ids.
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}}
+
+\code{db_classify_acc()} is soft-deprecated. Use \code{\link[=db_classify_accession]{db_classify_accession()}} and
+aggregate its \code{insdc_type} column instead. This compatibility wrapper now
+delegates all identifier classification to \code{db_classify_accession()}.
 }
+\keyword{internal}

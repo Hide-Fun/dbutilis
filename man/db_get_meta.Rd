@@ -2,21 +2,53 @@
 % Please edit documentation in R/db_get_meta.R
 \name{db_get_meta}
 \alias{db_get_meta}
-\title{Get metadata as XML format}
+\title{Retrieve GenBank metadata as resumable XML batches}
 \usage{
-db_get_meta(.acc, .dest_dir, .n_max, .sleep, .try_max = NULL)
+db_get_meta(
+  .acc,
+  .dest_dir,
+  .n_max = 150,
+  .sleep = 0.34,
+  .try_max = 3,
+  .resume = TRUE,
+  .manifest_path = NULL,
+  .api_key = Sys.getenv("NCBI_API_KEY", unset = ""),
+  .email = Sys.getenv("NCBI_EMAIL", unset = ""),
+  .tool = "dbutilis",
+  .timeout = 120
+)
 }
 \arguments{
-\item{.acc}{accession ids.}
+\item{.acc}{Accession identifiers.}
 
-\item{.dest_dir}{save path.}
+\item{.dest_dir}{Destination directory.}
 
-\item{.n_max}{maximum number of chunks.}
+\item{.n_max}{Maximum accessions per batch.}
 
-\item{.sleep}{sleep time.}
+\item{.sleep}{Delay after each request. Use a value consistent with NCBI
+rate limits and whether an API key is configured.}
 
-\item{.try_max}{number of trials.}
+\item{.try_max}{Number of retries after the initial attempt.}
+
+\item{.resume}{Reuse valid successful batch files.}
+
+\item{.manifest_path}{Optional status TSV path.}
+
+\item{.api_key}{Optional NCBI API key. It is never written to the manifest.}
+
+\item{.email}{Optional contact email sent to NCBI.}
+
+\item{.tool}{NCBI tool identifier.}
+
+\item{.timeout}{Request timeout in seconds.}
+}
+\value{
+A tibble with one row per batch. Legacy columns \code{result},
+\code{use_urls}, and \code{path_list} are retained for compatibility.
 }
 \description{
-Get metadata as XML format
+Download nucleotide GenBank XML in deterministic batches. Successful files
+are reused on later runs, failed batches remain explicit in a status
+manifest, and each download is atomically promoted only after a complete
+\code{GBSet} document is observed.
 }
