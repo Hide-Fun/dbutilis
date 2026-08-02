@@ -9,7 +9,7 @@ db_select_acc(.acc, .type = "Direct submissions")
 \arguments{
 \item{.acc}{Character vector of accession identifiers.}
 
-\item{.type}{One accession type from the bundled prefix table.}
+\item{.type}{One accession type from the bundled NCBI prefix registry.}
 }
 \value{
 The accessions matching \code{.type}.

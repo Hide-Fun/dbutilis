@@ -8,7 +8,7 @@
 #' the original identifiers whose canonical classification matches `.type`.
 #'
 #' @param .acc Character vector of accession identifiers.
-#' @param .type One accession type from the bundled prefix table.
+#' @param .type One accession type from the bundled NCBI prefix registry.
 #' @return The accessions matching `.type`.
 #' @keywords internal
 #' @export
@@ -21,7 +21,7 @@ db_select_acc <- function(.acc, .type = "Direct submissions") {
   )
 
   ref <- dbutilis_accession_prefix_table()
-  if (!.type %in% ref$Type) {
+  if (!.type %in% ref$sequence_type) {
     stop("Unknown accession type: ", .type, call. = FALSE)
   }
   classified <- db_classify_accession(.acc)

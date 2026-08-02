@@ -2,6 +2,7 @@
 
 export("%>%")
 export(curl_download2)
+export(db_accession_prefix_registry)
 export(db_classify_acc)
 export(db_classify_accession)
 export(db_construct_blastdb)
