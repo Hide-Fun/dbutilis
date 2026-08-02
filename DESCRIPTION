@@ -18,6 +18,7 @@ Imports:
     glue,
     here,
     httr,
+    lifecycle (>= 1.0.2),
     magrittr,
     purrr (>= 1.1.0),
     R.utils,
@@ -34,4 +35,5 @@ Suggests:
     mirai (>= 2.5.1),
     testthat (>= 3.0.0)
 Config/testthat/edition: 3
+Roxygen: list(markdown = TRUE)
 Config/roxygen2/version: 8.0.0

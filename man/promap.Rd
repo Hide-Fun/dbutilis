@@ -9,20 +9,20 @@ promap(.x, .f, ..., .progress = TRUE)
 \arguments{
 \item{.x}{A vector or list.}
 
-\item{.f}{A function accepted by [purrr::map()], including a fresh function
-wrapped by [purrr::in_parallel()].}
+\item{.f}{A function accepted by \code{\link[purrr:map]{purrr::map()}}, including a fresh function
+wrapped by \code{\link[purrr:in_parallel]{purrr::in_parallel()}}.}
 
-\item{...}{Additional arguments passed to `.f`.}
+\item{...}{Additional arguments passed to \code{.f}.}
 
-\item{.progress}{Passed unchanged to [purrr::map()]. Use `TRUE`, a short
+\item{.progress}{Passed unchanged to \code{\link[purrr:map]{purrr::map()}}. Use \code{TRUE}, a short
 name, or a purrr progress-bar configuration list.}
 }
 \value{
-A list with one result per element of `.x`.
+A list with one result per element of \code{.x}.
 }
 \description{
-A compatibility wrapper around [purrr::map()]. Progress is delegated to
-purrr's `.progress` argument. To opt into mirai-backed parallel execution,
-pass a fresh function wrapped by [purrr::in_parallel()] as `.f` and let the
-caller configure [mirai::daemons()].
+A compatibility wrapper around \code{\link[purrr:map]{purrr::map()}}. Progress is delegated to
+purrr's \code{.progress} argument. To opt into mirai-backed parallel execution,
+pass a fresh function wrapped by \code{\link[purrr:in_parallel]{purrr::in_parallel()}} as \code{.f} and let the
+caller configure \code{\link[mirai:daemons]{mirai::daemons()}}.
 }

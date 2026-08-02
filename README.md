@@ -38,7 +38,9 @@ provenance.
 `db_classify_accession()`: classify accession syntax before retrieval. A
 traditional INSDC accession is deliberately marked `needs_metadata`,
 because its identifier alone cannot distinguish genomic DNA from mRNA
-reliably.
+reliably. `db_classify_acc()` and `db_select_acc()` are soft-deprecated
+compatibility wrappers; new code should aggregate or filter the
+canonical row-level result.
 
 Progress-aware mapping delegates to purrr’s `.progress` API. Parallel
 mapping uses `purrr::in_parallel()` with mirai daemons configured by the

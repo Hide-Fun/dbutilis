@@ -2,7 +2,7 @@
 % Please edit documentation in R/db_select_acc.R
 \name{db_select_acc}
 \alias{db_select_acc}
-\title{Select accession ids.}
+\title{Select accession identifiers by legacy INSDC type}
 \usage{
 db_select_acc(.acc, .type = "Direct submissions")
 }
@@ -12,8 +12,13 @@ db_select_acc(.acc, .type = "Direct submissions")
 \item{.type}{One accession type from the bundled prefix table.}
 }
 \value{
-The accessions matching `.type`.
+The accessions matching \code{.type}.
 }
 \description{
-Select accession ids.
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}}
+
+\code{db_select_acc()} is soft-deprecated. Use \code{\link[=db_classify_accession]{db_classify_accession()}} and
+filter its \code{insdc_type} column instead. This compatibility wrapper returns
+the original identifiers whose canonical classification matches \code{.type}.
 }
+\keyword{internal}

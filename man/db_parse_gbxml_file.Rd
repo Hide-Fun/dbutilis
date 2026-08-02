@@ -9,12 +9,12 @@ db_parse_gbxml_file(.path, .gbseq = c("all", "non_seq", "manual"))
 \arguments{
 \item{.path}{Path to one GenBank XML file.}
 
-\item{.gbseq}{Parse option: `"all"`, `"non_seq"`, or `"manual"`.}
+\item{.gbseq}{Parse option: \code{"all"}, \code{"non_seq"}, or \code{"manual"}.}
 }
 \value{
 A parsed tibble.
 }
 \description{
 This single-file entry point is exported so a fresh function passed to
-[purrr::in_parallel()] can call it with an explicit package namespace.
+\code{\link[purrr:in_parallel]{purrr::in_parallel()}} can call it with an explicit package namespace.
 }

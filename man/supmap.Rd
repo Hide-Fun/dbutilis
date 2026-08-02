@@ -9,17 +9,17 @@ supmap(.x, .f, ..., .progress = FALSE)
 \arguments{
 \item{.x}{A vector or list.}
 
-\item{.f}{A function accepted by [purrr::map()].}
+\item{.f}{A function accepted by \code{\link[purrr:map]{purrr::map()}}.}
 
-\item{...}{Additional arguments passed to `.f`.}
+\item{...}{Additional arguments passed to \code{.f}.}
 
-\item{.progress}{Passed unchanged to [purrr::map()].}
+\item{.progress}{Passed unchanged to \code{\link[purrr:map]{purrr::map()}}.}
 }
 \value{
-A list with one result per element of `.x`.
+A list with one result per element of \code{.x}.
 }
 \description{
-A legacy compatibility wrapper around [purrr::map()]. Parallel execution is
-available by passing [purrr::in_parallel()] as `.f`; this package does not
+A legacy compatibility wrapper around \code{\link[purrr:map]{purrr::map()}}. Parallel execution is
+available by passing \code{\link[purrr:in_parallel]{purrr::in_parallel()}} as \code{.f}; this package does not
 create or reset mirai daemons.
 }

@@ -43,12 +43,12 @@ rate limits and whether an API key is configured.}
 \item{.timeout}{Request timeout in seconds.}
 }
 \value{
-A tibble with one row per batch. Legacy columns `result`,
-  `use_urls`, and `path_list` are retained for compatibility.
+A tibble with one row per batch. Legacy columns \code{result},
+\code{use_urls}, and \code{path_list} are retained for compatibility.
 }
 \description{
 Download nucleotide GenBank XML in deterministic batches. Successful files
 are reused on later runs, failed batches remain explicit in a status
 manifest, and each download is atomically promoted only after a complete
-`GBSet` document is observed.
+\code{GBSet} document is observed.
 }

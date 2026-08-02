@@ -25,7 +25,7 @@ db_convert_taxid2acc_table(
 }
 \value{
 A typed tibble with accession, version, taxid, and provenance. The
-  `missing_taxids` attribute contains requested taxon IDs with no records.
+\code{missing_taxids} attribute contains requested taxon IDs with no records.
 }
 \description{
 Filter a potentially very large accession-to-taxid Parquet dataset using

@@ -20,23 +20,23 @@ db_resolve_taxonomy_predicate(
 
 \item{.kingdom}{Optional kingdom constraint.}
 
-\item{.tax_name_regex}{Anchored regular expression applied to `tax_name`.}
+\item{.tax_name_regex}{Anchored regular expression applied to \code{tax_name}.}
 
-\item{.taxid}{Optional focal taxon ID. Exactly one of `.tax_name_regex` and
-`.taxid` must be supplied.}
+\item{.taxid}{Optional focal taxon ID. Exactly one of \code{.tax_name_regex} and
+\code{.taxid} must be supplied.}
 
-\item{.include_descendants}{Include descendants of `.taxid`. This requires
-`.db_path_nodes` and a focal rank represented in rankedlineage.}
+\item{.include_descendants}{Include descendants of \code{.taxid}. This requires
+\code{.db_path_nodes} and a focal rank represented in rankedlineage.}
 
 \item{.db_path_nodes}{Path to a nodes Parquet file from the same snapshot.}
 
-\item{.snapshot}{Snapshot date such as `2026-01-28`.}
+\item{.snapshot}{Snapshot date such as \code{2026-01-28}.}
 
 \item{.rule_id}{Stable identifier for the selection rule.}
 }
 \value{
 A tibble containing selected taxon IDs, ranked lineage, and
-  provenance fields.
+provenance fields.
 }
 \description{
 Resolve either a taxon-name regular expression or a focal taxon ID against

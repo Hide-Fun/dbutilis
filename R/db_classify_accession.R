@@ -5,7 +5,10 @@
 #'
 #' @param .acc Character vector of accession identifiers.
 #'
-#' @return A tibble with one row per input and an explicit prefilter action.
+#' @return A tibble with one row per input. `insdc_type` and
+#'   `prefix_database` contain the bundled legacy prefix-table match;
+#'   `prefilter_action`, `filter_reason`, and `needs_metadata` describe the
+#'   conservative retrieval decision.
 #' @export
 db_classify_accession <- function(.acc) {
   raw <- as.character(.acc)
@@ -23,6 +26,9 @@ db_classify_accession <- function(.acc) {
   action <- rep("needs_metadata", length(accession))
   reason <- rep("unrecognized_accession_format", length(accession))
   needs_metadata <- rep(TRUE, length(accession))
+  prefix_match <- db_match_accession_prefix(accession)
+  insdc_type <- prefix_match$insdc_type
+  prefix_database <- prefix_match$prefix_database
 
   invalid <- is.na(accession) | !nzchar(accession)
   format_class[invalid] <- "invalid"
@@ -54,15 +60,8 @@ db_classify_accession <- function(.acc) {
   traditional <- grepl("^(?:[A-Z][0-9]{5,8}|[A-Z]{2}[0-9]{6,10})$", accession)
   traditional_idx <- which(traditional & format_class == "unknown")
   if (length(traditional_idx)) {
-    prefix_table <- dbutilis_accession_prefix_table()
-    traditional_type <- rep(NA_character_, length(traditional_idx))
-    traditional_db <- rep(NA_character_, length(traditional_idx))
-    for (i in seq_len(nrow(prefix_table))) {
-      hit <- grepl(paste0("^(?:", prefix_table$Prefix[[i]], ")$"), accession[traditional_idx])
-      assign <- hit & is.na(traditional_type)
-      traditional_type[assign] <- prefix_table$Type[[i]]
-      traditional_db[assign] <- prefix_table$Database[[i]]
-    }
+    traditional_type <- insdc_type[traditional_idx]
+    traditional_db <- prefix_database[traditional_idx]
 
     direct <- !is.na(traditional_type) & traditional_type == "Direct submissions"
     tsa <- !is.na(traditional_type) & traditional_type == "TSA"
@@ -104,9 +103,33 @@ db_classify_accession <- function(.acc) {
     version = version,
     format_class = format_class,
     namespace = namespace,
+    insdc_type = insdc_type,
+    prefix_database = prefix_database,
     prefilter_action = action,
     filter_reason = reason,
     needs_metadata = needs_metadata
+  )
+}
+
+
+db_match_accession_prefix <- function(.accession) {
+  prefix_table <- dbutilis_accession_prefix_table()
+  insdc_type <- rep(NA_character_, length(.accession))
+  prefix_database <- rep(NA_character_, length(.accession))
+
+  for (i in seq_len(nrow(prefix_table))) {
+    hit <- !is.na(.accession) & grepl(
+      paste0("^(?:", prefix_table$Prefix[[i]], ")$"),
+      .accession
+    )
+    assign <- hit & is.na(insdc_type)
+    insdc_type[assign] <- prefix_table$Type[[i]]
+    prefix_database[assign] <- prefix_table$Database[[i]]
+  }
+
+  tibble::tibble(
+    insdc_type = insdc_type,
+    prefix_database = prefix_database
   )
 }
 

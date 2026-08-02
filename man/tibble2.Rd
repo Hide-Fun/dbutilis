@@ -7,7 +7,7 @@
 tibble2(...)
 }
 \arguments{
-\item{...}{path through `tibble::tibble()`}
+\item{...}{path through \code{tibble::tibble()}}
 }
 \description{
 tibble2

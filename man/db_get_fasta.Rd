@@ -24,8 +24,8 @@ db_get_fasta(
 
 \item{.try_max}{number of trials.}
 
-\item{.progress}{Passed unchanged to [purrr::map2_chr()]. Downloads remain
-sequential so NCBI rate limiting is controlled by `.sleep`.}
+\item{.progress}{Passed unchanged to \code{\link[purrr:map2_chr]{purrr::map2_chr()}}. Downloads remain
+sequential so NCBI rate limiting is controlled by \code{.sleep}.}
 }
 \description{
 Get sequences as fasta format

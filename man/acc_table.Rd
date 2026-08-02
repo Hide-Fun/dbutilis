@@ -7,9 +7,9 @@
 \format{
 A tibble with 35 rows and three columns:
 \describe{
-  \item{Prefix}{Regular expression matching an accession identifier.}
-  \item{Database}{Source database, such as GenBank, DDBJ, or EMBL.}
-  \item{Type}{Sequence division or submission type.}
+\item{Prefix}{Regular expression matching an accession identifier.}
+\item{Database}{Source database, such as GenBank, DDBJ, or EMBL.}
+\item{Type}{Sequence division or submission type.}
 }
 }
 \usage{

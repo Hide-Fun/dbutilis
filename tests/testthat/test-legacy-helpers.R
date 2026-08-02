@@ -1,4 +1,6 @@
 test_that("legacy accession helpers use the bundled prefix table", {
+  old_options <- options(lifecycle_verbosity = "quiet")
+  on.exit(options(old_options), add = TRUE)
   expect_output(
     selected <- db_select_acc(
       c("AB074653", "EZ123456", "prefixAB074653suffix"),
@@ -13,6 +15,37 @@ test_that("legacy accession helpers use the bundled prefix table", {
   expect_equal(counts$len[counts$type == "Direct submissions"], 1)
   expect_equal(counts$len[counts$type == "TSA"], 1)
   expect_equal(counts$len[counts$type == "others"], 1)
+})
+
+test_that("legacy classifiers are soft-deprecated canonical wrappers", {
+  lifecycle::expect_deprecated(
+    db_classify_acc("AB074653"),
+    "db_classify_acc"
+  )
+  lifecycle::expect_deprecated(
+    capture.output(db_select_acc("AB074653", "Direct submissions")),
+    "db_select_acc"
+  )
+  old_options <- options(lifecycle_verbosity = "quiet")
+  on.exit(options(old_options), add = TRUE)
+
+  counts <- db_classify_acc(
+    c("ab074653.1", "EZ123456", "not_an_accession")
+  )
+  output <- capture.output(
+    selected <- db_select_acc(
+      c("ab074653.1", "EZ123456"),
+      "Direct submissions"
+    )
+  )
+
+  expect_equal(counts$len[counts$type == "Direct submissions"], 1)
+  expect_equal(counts$len[counts$type == "TSA"], 1)
+  expect_equal(counts$len[counts$type == "others"], 1)
+  expect_equal(selected, "ab074653.1")
+  expect_match(output, "raw data")
+  expect_true("db_classify_accession" %in% all.names(body(db_classify_acc)))
+  expect_true("db_classify_accession" %in% all.names(body(db_select_acc)))
 })
 
 test_that("progress mapping helpers delegate to purrr's official API", {
