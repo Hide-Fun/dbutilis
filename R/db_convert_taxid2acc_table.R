@@ -27,6 +27,7 @@ db_convert_taxid2acc_table <- function(
   dataset <- arrow::open_dataset(path)
   required <- c("accession", "accession.version", "taxid")
   dbutilis_require_columns(dataset$schema$names, required, "accession2taxid")
+  taxid_column <- rlang::sym("taxid")
 
   if (length(taxids) == 0L) {
     out <- tibble::tibble(
@@ -42,8 +43,8 @@ db_convert_taxid2acc_table <- function(
   }
 
   out <- dataset %>%
-    dplyr::filter(taxid %in% taxids) %>%
-    dplyr::select(accession, accession.version, taxid) %>%
+    dplyr::filter(!!taxid_column %in% taxids) %>%
+    dplyr::select(dplyr::all_of(required)) %>%
     dplyr::collect()
   names(out)[names(out) == "accession.version"] <- "accession_version"
   out <- unique(out[c("accession", "accession_version", "taxid")])
@@ -56,4 +57,3 @@ db_convert_taxid2acc_table <- function(
   attr(out, "missing_taxids") <- setdiff(taxids, unique(out$taxid))
   out
 }
-

@@ -92,28 +92,34 @@ parse_gbxml <- function(.xml, .gbseq = c("all", "non_seq", "manual")) {
   # parse feature_table_list.
   feature_table <- feature_table_list %>%
     tibble::enframe(name = "id") %>%
-    tidyr::unnest(value) %>%
-    dplyr::mutate(name = names(value)) %>%
-    dplyr::mutate(name2 = supmap(value, names),
-                  value2 = supmap(value, unlist)) %>%
-    tidyr::unnest(c(name2, value2)) %>%
+    tidyr::unnest(rlang::.data$value) %>%
+    dplyr::mutate(name = names(rlang::.data$value)) %>%
+    dplyr::mutate(name2 = supmap(rlang::.data$value, names),
+                  value2 = supmap(rlang::.data$value, unlist)) %>%
+    tidyr::unnest(cols = dplyr::all_of(c("name2", "value2"))) %>%
     tidyr::pivot_wider(names_from = "name2", values_from = "value2") %>%
     dplyr::mutate(GBQualifier_value = dplyr::if_else(
-      is.na(GBQualifier_value), GBQualifier_name, GBQualifier_value
+      is.na(rlang::.data$GBQualifier_value),
+      rlang::.data$GBQualifier_name,
+      rlang::.data$GBQualifier_value
     )) %>%
-    dplyr::select(id, GBQualifier_name, GBQualifier_value) %>%
+    dplyr::select(
+      rlang::.data$id,
+      rlang::.data$GBQualifier_name,
+      rlang::.data$GBQualifier_value
+    ) %>%
     tidyr::pivot_wider(names_from = "GBQualifier_name", values_from = "GBQualifier_value")
 
   # parse other_seqids_list.
   other_seqids <- other_seqids_list %>%
     tibble::enframe(name = "id") %>%
-    dplyr::mutate(value2 = supmap(value, unlist),
-                  value2 = supmap(value2, paste0, collapse = "_")) %>%
+    dplyr::mutate(value2 = supmap(rlang::.data$value, unlist),
+                  value2 = supmap(rlang::.data$value2, paste0, collapse = "_")) %>%
     tibble::add_column(name2 = "GBSeqid") %>%
-    tidyr::unnest(c(name2, value2)) %>%
-    dplyr::select(id, name2, value2) %>%
+    tidyr::unnest(cols = dplyr::all_of(c("name2", "value2"))) %>%
+    dplyr::select(rlang::.data$id, rlang::.data$name2, rlang::.data$value2) %>%
     tidyr::pivot_wider(names_from = "name2", values_from = "value2") %>%
-    dplyr::select(-id)
+    dplyr::select(-rlang::.data$id)
 
   # check row number.
   if(nrow(gbseq) != size | nrow(references) != size | nrow(feature_table) != size | nrow(other_seqids) != size) {
@@ -124,8 +130,8 @@ parse_gbxml <- function(.xml, .gbseq = c("all", "non_seq", "manual")) {
     gbseq, other_seqids, references, feature_table
   ) %>%
     dplyr::mutate(
-      dplyr::across(where(is.list), as.character),
-      dplyr::across(where(is.character), stringr::str_replace, "NULL", NA_character_)
+      dplyr::across(dplyr::where(is.list), as.character),
+      dplyr::across(dplyr::where(is.character), stringr::str_replace, "NULL", NA_character_)
     )
   return(rlt)
 }
@@ -158,4 +164,3 @@ PatColnames <- function(.x) {
   rlang::set_names(nm = colname,
                    x = rev(unlist(.x)))
 }
-

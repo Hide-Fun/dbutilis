@@ -20,7 +20,7 @@ table_to_fasta = function(.data, .otu, .seq) {
     tibble::add_column(num = seq(1, 2 * n, by = 2) + 1)
   # bind
   fasta <- dplyr::bind_rows(otu_col, seq_col) %>%
-    dplyr::arrange(num) %>%
-    dplyr::select(col)
+    dplyr::arrange(rlang::.data$num) %>%
+    dplyr::select(rlang::.data$col)
   return(fasta)
 }

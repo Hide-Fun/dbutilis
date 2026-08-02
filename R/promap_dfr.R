@@ -1,30 +1,29 @@
-#' map() with progress bar.
+#' Map with a progress bar
 #'
-#' heavily inspired with https://github.com/tidyverse/purrr/issues/149#issuecomment-1167456412
-#' @param .x variable 1.
-#' @param .y variable 2.
-#' @param .f function.
-#' @param ... augments.
+#' Uses the public purrr API so the implementation remains compatible across
+#' purrr releases.
+#'
+#' @param .x A vector or list.
+#' @param .f A function or formula accepted by [purrr::as_mapper()].
+#' @param ... Additional arguments passed to `.f`.
+#' @return A list with one result per element of `.x`.
 #' @export
 promap <- function(.x, .f, ...) {
   progressr::with_progress({
-    .f <- purrr::as_mapper(.f, ...)
+    .f <- purrr::as_mapper(.f)
     p <- progressr::progressor(steps = length(.x))
-    everyN = 1
-    if(length(.x) > 5000){
-      everyN = 50
-    }
-    new.f <- function(...){
-      ret = .f(...)
-      # Hacky, but for large maps, only do a progressbar every so often.
-      # Probably has minimal impact and maybe `runif` is more expensive
-      if(everyN == 1){
-        p()
-      } else if(ceiling(runif(1, 0, everyN)) == 1){
-        p(amount=everyN)
+    every_n <- if (length(.x) > 5000L) 50L else 1L
+    completed <- 0L
+    reported <- 0L
+    new_f <- function(...) {
+      result <- .f(...)
+      completed <<- completed + 1L
+      if (completed %% every_n == 0L || completed == length(.x)) {
+        p(amount = completed - reported)
+        reported <<- completed
       }
-      ret
+      result
     }
-    .Call(purrr:::map_impl, environment(), ".x", "new.f", "list")
+    purrr::map(.x, new_f, ...)
   })
 }

@@ -9,6 +9,10 @@ db_classify_acc(.acc)
 \arguments{
 \item{.acc}{accession ids.}
 }
+\value{
+A tibble giving the number of accessions in each legacy INSDC type,
+  plus an `others` row for identifiers not matched by the prefix table.
+}
 \description{
 Classify accession ids.
 }

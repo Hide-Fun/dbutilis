@@ -2,19 +2,21 @@
 % Please edit documentation in R/promap_dfr.R
 \name{promap}
 \alias{promap}
-\title{map() with progress bar.}
+\title{Map with a progress bar}
 \usage{
 promap(.x, .f, ...)
 }
 \arguments{
-\item{.x}{variable 1.}
+\item{.x}{A vector or list.}
 
-\item{.f}{function.}
+\item{.f}{A function or formula accepted by [purrr::as_mapper()].}
 
-\item{...}{augments.}
-
-\item{.y}{variable 2.}
+\item{...}{Additional arguments passed to `.f`.}
+}
+\value{
+A list with one result per element of `.x`.
 }
 \description{
-heavily inspired with https://github.com/tidyverse/purrr/issues/149#issuecomment-1167456412
+Uses the public purrr API so the implementation remains compatible across
+purrr releases.
 }

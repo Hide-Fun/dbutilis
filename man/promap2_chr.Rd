@@ -2,19 +2,23 @@
 % Please edit documentation in R/promap2_chr.R
 \name{promap2_chr}
 \alias{promap2_chr}
-\title{map2_chr() with progress bar.}
+\title{Map two inputs to character values with a progress bar}
 \usage{
 promap2_chr(.x, .y, .f, ...)
 }
 \arguments{
-\item{.x}{variable 1.}
+\item{.x}{First vector or list.}
 
-\item{.y}{variable 2.}
+\item{.y}{Second vector or list.}
 
-\item{.f}{function.}
+\item{.f}{A function or formula accepted by [purrr::as_mapper()].}
 
-\item{...}{augments.}
+\item{...}{Additional arguments passed to `.f`.}
+}
+\value{
+A character vector with one result per paired element.
 }
 \description{
-heavily inspired with https://github.com/tidyverse/purrr/issues/149#issuecomment-1167456412
+Uses the public purrr API so the implementation remains compatible across
+purrr releases.
 }

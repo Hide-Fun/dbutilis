@@ -7,9 +7,12 @@
 db_select_acc(.acc, .type = "Direct submissions")
 }
 \arguments{
-\item{...}{path through `curl::curl_download()`}
+\item{.acc}{Character vector of accession identifiers.}
 
-\item{.sleep}{sleep time.}
+\item{.type}{One accession type from the bundled prefix table.}
+}
+\value{
+The accessions matching `.type`.
 }
 \description{
 Select accession ids.

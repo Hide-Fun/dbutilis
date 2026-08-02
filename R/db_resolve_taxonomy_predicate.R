@@ -42,9 +42,10 @@ db_resolve_taxonomy_predicate <- function(
 
   tax_path <- dbutilis_snapshot_path(.db_path_tax, .snapshot, "taxonomy")
   taxonomy_dataset <- arrow::open_dataset(tax_path)
+  kingdom_column <- rlang::sym("kingdom")
   if (!is.null(.kingdom)) {
     taxonomy <- taxonomy_dataset %>%
-      dplyr::filter(kingdom == .kingdom) %>%
+      dplyr::filter(!!kingdom_column == .kingdom) %>%
       dplyr::collect()
   } else {
     taxonomy <- taxonomy_dataset %>% dplyr::collect()
@@ -91,9 +92,10 @@ db_resolve_taxonomy_predicate <- function(
         stop("`.db_path_nodes` is required when `.include_descendants = TRUE`.", call. = FALSE)
       }
       nodes_path <- dbutilis_snapshot_path(.db_path_nodes, .snapshot, "nodes")
+      tax_id_column <- rlang::sym("tax_id")
       nodes <- arrow::open_dataset(nodes_path) %>%
-        dplyr::filter(tax_id == focal_taxid) %>%
-        dplyr::select(tax_id, rank) %>%
+        dplyr::filter(!!tax_id_column == focal_taxid) %>%
+        dplyr::select(dplyr::all_of(c("tax_id", "rank"))) %>%
         dplyr::collect()
       if (nrow(nodes) != 1L) {
         stop("Focal taxid was not found exactly once in nodes: ", .taxid, call. = FALSE)

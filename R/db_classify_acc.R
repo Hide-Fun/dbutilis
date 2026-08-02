@@ -1,14 +1,21 @@
 #' Classify accession ids.
 #'
 #' @param .acc accession ids.
+#' @return A tibble giving the number of accessions in each legacy INSDC type,
+#'   plus an `others` row for identifiers not matched by the prefix table.
 #' @export
 db_classify_acc <- function(.acc) {
-  type <- unique(acc_table$Type)
-  classify <- purrr::map(type, db_divide_acc, .acc = acc_raw)
-  classify_len <- purrr::map_dbl(classify, length)
+  ref <- dbutilis_accession_prefix_table()
+  type <- unique(ref$Type)
+  classify <- lapply(type, function(current_type) {
+    prefixes <- ref$Prefix[ref$Type == current_type]
+    pattern <- paste0("^(?:", paste0(prefixes, collapse = "|"), ")$")
+    .acc[stringr::str_detect(.acc, pattern) %in% TRUE]
+  })
+  classify_len <- vapply(classify, length, numeric(1L))
   unclassify <- .acc[!.acc %in% unlist(classify)]
   unclassify_len <- length(unclassify)
   type <- c(type, "others")
   len <- c(classify_len, unclassify_len)
-  return(tibble::tibble(len = len, type = type))
+  tibble::tibble(len = len, type = type)
 }

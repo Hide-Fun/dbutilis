@@ -33,7 +33,7 @@ db_extract_ITS <- function(.raw_fasta,
   }
   fas <- readr::read_tsv(path, col_names = FALSE) %>%
     fasta_to_table() %>%
-    dplyr::mutate(otu = stringr::str_extract(otu, "^[^|]+"))
+    dplyr::mutate(otu = stringr::str_extract(rlang::.data$otu, "^[^|]+"))
   #
   if(.type == "full") {
     # load raw fasta.
