@@ -22,7 +22,7 @@ Imports:
     httr,
     magrittr,
     progressr,
-    purrr,
+    purrr (>= 1.0.0),
     R.utils,
     readr,
     rlang,

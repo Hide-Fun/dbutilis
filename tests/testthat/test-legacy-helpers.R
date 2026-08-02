@@ -15,12 +15,23 @@ test_that("legacy accession helpers use the bundled prefix table", {
   expect_equal(counts$len[counts$type == "others"], 1)
 })
 
-test_that("progress mapping helpers use public purrr behavior", {
-  expect_equal(promap(1:3, `+`, 2), list(3, 4, 5))
+test_that("progress mapping helpers support the purrr 1.0 public API", {
+  expect_true(utils::packageVersion("purrr") >= "1.0.0")
+  expect_equal(
+    promap(stats::setNames(1:3, c("a", "b", "c")), `+`, 2),
+    list(a = 3, b = 4, c = 5)
+  )
   expect_identical(
     promap2_chr(1:2, c("a", "b"), function(x, y, prefix) {
       paste0(prefix, x, y)
     }, prefix = "id-"),
     c("id-1a", "id-2b")
   )
+
+  implementation <- c(
+    deparse(body(promap)),
+    deparse(body(promap2_chr))
+  )
+  expect_false(any(grepl("purrr:::", implementation, fixed = TRUE)))
+  expect_false(any(grepl(".Call", implementation, fixed = TRUE)))
 })
