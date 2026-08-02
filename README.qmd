@@ -40,6 +40,14 @@ its identifier alone cannot distinguish genomic DNA from mRNA reliably.
 `db_classify_acc()` and `db_select_acc()` are soft-deprecated compatibility
 wrappers; new code should aggregate or filter the canonical row-level result.
 
+`db_accession_prefix_registry()`: inspect the normalized NCBI accession-prefix
+source table, compiled rules, or provenance manifest bundled in
+`inst/extdata/acc_table.rds`. The classifier never downloads this registry at
+runtime. Package developers refresh it explicitly with
+`Rscript data-raw/update_ncbi_accession_prefix.R`; the source HTML is parsed in
+memory and is not saved in the repository. Direct `data(acc_table)` use is no
+longer supported; use this accessor instead.
+
 Progress-aware mapping delegates to purrr's `.progress` API. Parallel mapping
 uses `purrr::in_parallel()` with mirai daemons configured by the calling
 workflow; dbutilis never starts or resets daemons internally.

@@ -22,7 +22,7 @@ db_classify_acc <- function(.acc) {
 
   classified <- db_classify_accession(.acc)
   ref <- dbutilis_accession_prefix_table()
-  type <- unique(ref$Type)
+  type <- unique(ref$sequence_type)
   classify <- lapply(type, function(current_type) {
     classified$insdc_type[
       classified$insdc_type == current_type & !is.na(classified$insdc_type)

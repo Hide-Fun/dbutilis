@@ -10,10 +10,10 @@ db_classify_accession(.acc)
 \item{.acc}{Character vector of accession identifiers.}
 }
 \value{
-A tibble with one row per input. \code{insdc_type} and
-\code{prefix_database} contain the bundled legacy prefix-table match;
-\code{prefilter_action}, \code{filter_reason}, and \code{needs_metadata} describe the
-conservative retrieval decision.
+A tibble with one row per input. \code{insdc_type},
+\code{prefix_database}, and the \verb{registry_*} columns contain the bundled NCBI
+prefix-registry match; \code{prefilter_action}, \code{filter_reason}, and
+\code{needs_metadata} describe the conservative retrieval decision.
 }
 \description{
 Classify accession syntax conservatively. Traditional INSDC identifiers do
